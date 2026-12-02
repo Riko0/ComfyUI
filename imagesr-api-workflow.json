@@ -1,0 +1,50 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "imagesr-test-input.png"
+    }
+  },
+  "2": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "kandinsky_imagesr_2.0_bf16.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux1_schnell_vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "KandinskyImageSR",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "image": [
+        "1",
+        0
+      ],
+      "scale": "x4",
+      "creativity": 4
+    }
+  },
+  "5": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "4",
+        0
+      ],
+      "filename_prefix": "Kandinsky-ImageSR-2.0"
+    }
+  }
+}
